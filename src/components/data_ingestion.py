@@ -9,6 +9,8 @@ from dataclasses import dataclass
 
 from src.components.data_transformation import DataTransformation
 from src.components.data_transformation import DataTransformationConfig
+
+from src.components.model_trainer import ModelTrainerConfig,ModelTrainer
 @dataclass
 class DataIngestionConfig:
     train_data_path: str=os.path.join('artifacts',"train.csv")
@@ -52,5 +54,9 @@ if __name__ =='__main__':
     print("Testing Data:", test_data)
 
     data_transformtion = DataTransformation()
-    data_transformtion.initaite_data_transformation(train_data,test_data)
+    train_arr,test_arr,_=data_transformtion.initaite_data_transformation(train_data,test_data)
+    
+    modeltrainer = ModelTrainer()
+    print(modeltrainer.initiate_model_trainer(train_arr,test_arr))
+    
 
